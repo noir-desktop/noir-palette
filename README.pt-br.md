@@ -17,8 +17,8 @@ Quem passa o dia num terminal, num editor e num navegador recebe de cada um uma 
 Clone o repositório e copie os arquivos do port que você quer. No Ghostty, por exemplo:
 
 ```sh
-git clone https://github.com/nandomoreirame/terminalnoir.git
-cd terminalnoir/ports/ghostty
+git clone https://github.com/noir-desktop/noir-palette.git
+cd noir-palette/ports/ghostty
 mkdir -p ~/.config/ghostty/themes
 cp terminal-noir-dark terminal-noir-light ~/.config/ghostty/themes/
 ```
@@ -145,7 +145,7 @@ Os scripts rodam localmente e nunca acessam a rede:
 
 O site é estático, servido pelo Firebase Hosting com `nosniff`, `X-Frame-Options: DENY` e uma `Permissions-Policy` restritiva. O CI publica o site apenas a partir da `main`, com Workload Identity Federation em vez de uma chave armazenada.
 
-Para relatar um problema, abra uma [issue no GitHub](https://github.com/nandomoreirame/terminalnoir/issues).
+Para relatar um problema, abra uma [issue no GitHub](https://github.com/noir-desktop/noir-palette/issues).
 
 ## Contribuindo
 

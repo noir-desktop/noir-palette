@@ -17,8 +17,8 @@ If you spend the day in a terminal, an editor and a browser, each one ships its 
 Clone the repo, then copy the files of the port you want. Ghostty, for example:
 
 ```sh
-git clone https://github.com/nandomoreirame/terminalnoir.git
-cd terminalnoir/ports/ghostty
+git clone https://github.com/noir-desktop/noir-palette.git
+cd noir-palette/ports/ghostty
 mkdir -p ~/.config/ghostty/themes
 cp terminal-noir-dark terminal-noir-light ~/.config/ghostty/themes/
 ```
@@ -145,7 +145,7 @@ The scripts run locally and never touch the network:
 
 The website is static, served by Firebase Hosting with `nosniff`, `X-Frame-Options: DENY` and a restrictive `Permissions-Policy`. CI deploys it from `main` only, with keyless Workload Identity Federation instead of a stored key.
 
-Report a problem by opening a [GitHub issue](https://github.com/nandomoreirame/terminalnoir/issues).
+Report a problem by opening a [GitHub issue](https://github.com/noir-desktop/noir-palette/issues).
 
 ## Contributing
 
