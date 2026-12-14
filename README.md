@@ -143,7 +143,7 @@ The scripts run locally and never touch the network:
 - `scripts/install-vscode` packages `ports/vscode` as a VSIX and runs `code --install-extension` and `cursor --install-extension`.
 - `scripts/build-gtk-icons` reads the installed Adwaita icons and writes a recolored copy to `~/.local/share/icons/Terminal-Noir`.
 
-The website is static, served by Firebase Hosting with `nosniff`, `X-Frame-Options: DENY` and a restrictive `Permissions-Policy`. CI deploys it from `main` only, with keyless Workload Identity Federation instead of a stored key.
+The website is static and its source is in `site/`, but this repository does not deploy it for now. The repository runs no network code; `git` fetches the `noir-ui` submodule at clone time.
 
 Report a problem by opening a [GitHub issue](https://github.com/noir-desktop/noir-palette/issues).
 

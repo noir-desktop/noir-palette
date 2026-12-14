@@ -1,4 +1,4 @@
-import palette from '../../../palette/palette.json';
+import palette from '../../../vendor/noir-ui/tokens/palette.json';
 
 export const VARIANTS = ['dark', 'light'] as const;
 export type Variant = (typeof VARIANTS)[number];
