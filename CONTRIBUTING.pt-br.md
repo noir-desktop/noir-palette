@@ -2,15 +2,15 @@
 
 ## Regras básicas
 
-- As cores ficam só no `palette/palette.json`. Um port nunca fixa um valor hex; ele lê papéis da paleta.
-- As cores de sintaxe ficam no `palette/syntax.json`, como caminhos da paleta (`accent.primary`, `ansi.bright.cyan`).
-- Os arquivos gerados em `ports/` são commitados, para que qualquer pessoa instale um port sem rodar nada. O `make test` falha quando eles divergem da paleta.
+- As cores ficam só no `tokens/palette.json` do `noir-ui`, fixado como submódulo em `vendor/noir-ui`. Um port nunca fixa um valor hex; ele lê papéis da paleta.
+- As cores de sintaxe ficam no `tokens/syntax.json`, como caminhos da paleta (`accent.primary`, `ansi.bright.cyan`).
+- Os arquivos gerados em `ports/` são commitados, para que qualquer pessoa instale um port sem rodar nada. O `make test` falha quando eles divergem dos tokens.
 
 ## Mudando uma cor
 
-1. Edite o `palette/palette.json`.
-2. Rode `make build` e `make test`.
-3. Faça o commit da mudança na paleta junto com os ports regenerados.
+1. Edite o `tokens/palette.json` no `noir-ui` e publique uma tag.
+2. Atualize o `vendor/noir-ui` aqui, depois rode `make build` e `make test`.
+3. Faça o commit da atualização do submódulo junto com os ports regenerados.
 
 ## Adicionando um port
 

@@ -6,7 +6,7 @@ Cold near-black surfaces, one amber accent. One palette, generated into every ap
 
 ![Terminal Noir on a niri desktop with the Noctalia shell, VS Code, Ghostty and Obsidian](assets/screenshots/niri.png)
 
-Status: `0.4.0`, before 1.0. Colors can still change between releases.
+Status: `0.4.0`, before 1.0. Colors can still change between releases. Before, this repository carried the name `noir-palette`; the theme is still Terminal Noir.
 
 ## Why
 
@@ -17,8 +17,8 @@ If you spend the day in a terminal, an editor and a browser, each one ships its 
 Clone the repo, then copy the files of the port you want. Ghostty, for example:
 
 ```sh
-git clone https://github.com/noir-desktop/noir-palette.git
-cd noir-palette/ports/ghostty
+git clone --recurse-submodules https://github.com/noir-desktop/noir-ports.git
+cd noir-ports/ports/ghostty
 mkdir -p ~/.config/ghostty/themes
 cp terminal-noir-dark terminal-noir-light ~/.config/ghostty/themes/
 ```
@@ -100,7 +100,7 @@ Every port has install steps in English (`README.md`) and Portuguese (`README.pt
 | `accent.success` | `#0B7656` |
 | `accent.error` | `#B42318` |
 
-The full palette, including the 16 ANSI colors of each variant, lives in [`palette/palette.json`](palette/palette.json). Syntax roles live in [`palette/syntax.json`](palette/syntax.json) and point at palette roles, never at raw hex.
+The full palette, including the 16 ANSI colors of each variant, lives in `tokens/palette.json` of [`noir-ui`](https://github.com/noir-desktop/noir-ui), pinned as a submodule at `vendor/noir-ui`. Syntax roles live in `tokens/syntax.json` and point at palette roles, never at raw hex.
 
 ## Accessibility
 
@@ -111,19 +111,19 @@ Both variants meet WCAG 2.1 AA on every surface (`base`, `raised`, `elevated`): 
 Requirements: `bash`, `jq`, [`bats-core`](https://github.com/bats-core/bats-core) for tests, `shellcheck` for lint, `bsdtar` to package the VS Code extension.
 
 ```sh
-make build   # regenerate ports/ from palette/
-make test    # palette checks, contrast, port mappings, build freshness
+make build   # regenerate ports/ from the noir-ui tokens
+make test    # readme checks, contrast, port mappings, build freshness
 make lint    # shellcheck the scripts
 ```
 
-To change a color, edit `palette/palette.json`, run `make build test` and commit the palette together with the regenerated ports. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to add a port.
+To change a color, edit `tokens/palette.json` in `noir-ui`, release a tag, bump `vendor/noir-ui` here, run `make build test`, and commit the ports with the bump. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to add a port.
 
 ## Repository scope
 
-- `palette/`: the source of truth (colors and syntax roles).
+- `vendor/noir-ui/`: the [`noir-ui`](https://github.com/noir-desktop/noir-ui) token submodule (colors and syntax roles), pinned by tag.
 - `scripts/`: the generator (one `scripts/ports/<app>.sh` per port) plus two installers, `install-vscode` and `build-gtk-icons`.
 - `ports/`: generated files, committed so they install without a build.
-- `site/`: the [terminalnoir.web.app](https://terminalnoir.web.app) website (Astro, static). It lives here because it reads `palette/palette.json`, `ports.json` and each port's README at build time, so it cannot drift from the theme.
+- `site/`: the [terminalnoir.web.app](https://terminalnoir.web.app) website (Astro, static). It lives here because it reads the `noir-ui` tokens, `ports.json` and each port's README at build time, so it cannot drift from the theme.
 
 ```sh
 cd site
@@ -139,13 +139,13 @@ The /dev/null port is plain JSON, but its install step rewrites your `~/.config/
 
 The scripts run locally and never touch the network:
 
-- `scripts/build` reads `palette/` with `jq` and writes only under `ports/` (or the directory you pass).
+- `scripts/build` reads the tokens from `vendor/noir-ui/` with `jq` and writes only under `ports/` (or the directory you pass).
 - `scripts/install-vscode` packages `ports/vscode` as a VSIX and runs `code --install-extension` and `cursor --install-extension`.
 - `scripts/build-gtk-icons` reads the installed Adwaita icons and writes a recolored copy to `~/.local/share/icons/Terminal-Noir`.
 
 The website is static and its source is in `site/`, but this repository does not deploy it for now. The repository runs no network code; `git` fetches the `noir-ui` submodule at clone time.
 
-Report a problem by opening a [GitHub issue](https://github.com/noir-desktop/noir-palette/issues).
+Report a problem by opening a [GitHub issue](https://github.com/noir-desktop/noir-ports/issues).
 
 ## Contributing
 

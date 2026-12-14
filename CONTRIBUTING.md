@@ -2,15 +2,15 @@
 
 ## Ground rules
 
-- Colors live only in `palette/palette.json`. A port never hardcodes a hex value; it reads palette roles.
-- Syntax colors live in `palette/syntax.json` as palette paths (`accent.primary`, `ansi.bright.cyan`).
-- Generated files under `ports/` are committed, so people can install a port without running anything. `make test` fails when they drift from the palette.
+- Colors live only in `tokens/palette.json` of `noir-ui`, pinned as a submodule at `vendor/noir-ui`. A port never hardcodes a hex value; it reads palette roles.
+- Syntax colors live in `tokens/syntax.json` as palette paths (`accent.primary`, `ansi.bright.cyan`).
+- Generated files under `ports/` are committed, so people can install a port without running anything. `make test` fails when they drift from the tokens.
 
 ## Changing a color
 
-1. Edit `palette/palette.json`.
-2. Run `make build` and `make test`.
-3. Commit the palette change together with the regenerated ports.
+1. Edit `tokens/palette.json` in `noir-ui` and release a tag.
+2. Bump `vendor/noir-ui` here, then run `make build` and `make test`.
+3. Commit the submodule bump together with the regenerated ports.
 
 ## Adding a port
 

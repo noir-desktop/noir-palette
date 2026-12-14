@@ -135,7 +135,7 @@ const en = {
   'docs.step1Label': '01 / Source',
   'docs.step1Title': 'One palette.json',
   'docs.step1Html':
-    'Every color, for noir and paper, lives by role in <code class="rounded bg-elevated px-1 py-0.5 font-mono text-fg">palette/palette.json</code>.',
+    'Every color, for noir and paper, lives by role in <code class="rounded bg-elevated px-1 py-0.5 font-mono text-fg">tokens/palette.json</code> of noir-ui.',
   'docs.step2Label': '02 / Generation',
   'docs.step2Title': 'Generated ports',
   'docs.step2Html':
@@ -312,7 +312,7 @@ const ptBr: Record<UiKey, string> = {
   'docs.step1Label': '01 / Fonte',
   'docs.step1Title': 'Um palette.json',
   'docs.step1Html':
-    'Todas as cores, de noir e paper, ficam por papel no <code class="rounded bg-elevated px-1 py-0.5 font-mono text-fg">palette/palette.json</code>.',
+    'Todas as cores, de noir e paper, ficam por papel no <code class="rounded bg-elevated px-1 py-0.5 font-mono text-fg">tokens/palette.json</code> do noir-ui.',
   'docs.step2Label': '02 / Geração',
   'docs.step2Title': 'Ports gerados',
   'docs.step2Html':

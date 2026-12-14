@@ -1,6 +1,6 @@
 @import 'tailwindcss';
 
-/* Colors come from palette/palette.json: the layout writes every role as a
+/* Colors come from the noir-ui tokens/palette.json: the layout writes every role as a
  * --tn-* custom property for noir (dark) and paper (light), and these tokens
  * point at them. Shapes follow the Stitch design: 4px corners, 1px hairlines. */
 @theme inline {

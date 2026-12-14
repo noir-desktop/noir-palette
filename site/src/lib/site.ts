@@ -1,7 +1,7 @@
 import type { UiKey } from '../i18n/ui';
 
 // The theme's repository on GitHub.
-export const REPO_URL = 'https://github.com/noir-desktop/noir-palette';
+export const REPO_URL = 'https://github.com/noir-desktop/noir-ports';
 
 export const NAV: readonly { href: string; key: UiKey }[] = [
   { href: '/', key: 'nav.home' },
