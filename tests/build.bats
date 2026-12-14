@@ -78,6 +78,14 @@ teardown() {
     diff -r "$TEST_DIR/a" "$TEST_DIR/b"
 }
 
+@test "missing noir-ui submodule fails with a hint" {
+    local missing="$TEST_DIR/missing-ui"
+    mkdir -p "$missing"
+    run env NOIR_UI_DIR="$missing" "$PROJECT_ROOT/scripts/build" "$TEST_DIR/out"
+    assert_failure
+    [[ "$output" == *"noir-ui submodule missing: run git submodule update --init"* ]]
+}
+
 @test "every port has a README" {
     local dir
     for dir in "$PROJECT_ROOT"/ports/*/; do

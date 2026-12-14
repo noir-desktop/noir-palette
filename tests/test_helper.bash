@@ -3,8 +3,10 @@
 
 PROJECT_ROOT="$(cd "$(dirname "${BATS_TEST_FILENAME}")/.." && pwd)"
 export PROJECT_ROOT
-export PALETTE="$PROJECT_ROOT/palette/palette.json"
-export SYNTAX="$PROJECT_ROOT/palette/syntax.json"
+NOIR_UI_DIR="${NOIR_UI_DIR:-$PROJECT_ROOT/vendor/noir-ui}"
+export NOIR_UI_DIR
+export PALETTE="$NOIR_UI_DIR/tokens/palette.json"
+export SYNTAX="$NOIR_UI_DIR/tokens/syntax.json"
 
 temp_make() {
     mktemp -d "${BATS_TMPDIR:-/tmp}/terminalnoir-test.XXXXXX"

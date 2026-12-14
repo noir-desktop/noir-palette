@@ -1,21 +1,27 @@
 #!/usr/bin/env bash
 # build — Generate every port under ports/ from the canonical palette.
 #
-# Sources of truth:
-#   palette/palette.json  colors per variant (dark, light)
-#   palette/syntax.json   syntax roles, as paths into the palette
+# Sources of truth (noir-ui submodule):
+#   tokens/palette.json  colors per variant (dark, light)
+#   tokens/syntax.json   syntax roles, as paths into the palette
 #
 # Each port lives in scripts/ports/<name>.sh and defines build_<name>, which
 # writes its files under "$OUT/ports/<name>/". tests/build.bats fails when a
-# committed port drifts from a fresh build, so run this after any palette edit.
+# committed port drifts from a fresh build, so run this after any token edit.
 #
 # Usage: scripts/build [OUT_ROOT]   (default: the repo root)
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 readonly ROOT
-export PALETTE="$ROOT/palette/palette.json"
-export SYNTAX="$ROOT/palette/syntax.json"
+NOIR_UI_DIR="${NOIR_UI_DIR:-$ROOT/vendor/noir-ui}"
+readonly NOIR_UI_DIR
+if [ ! -f "$NOIR_UI_DIR/tokens/palette.json" ]; then
+    echo "noir-ui submodule missing: run git submodule update --init" >&2
+    exit 1
+fi
+export PALETTE="$NOIR_UI_DIR/tokens/palette.json"
+export SYNTAX="$NOIR_UI_DIR/tokens/syntax.json"
 export OUT="${1:-$ROOT}"
 
 readonly PORTS=(noctalia ghostty iterm2 zsh fish alacritty kitty micro hyper nvim telegram vscode bat chrome zen btop fzf gtk niri obsidian p10k shiki presenterm devnull)
