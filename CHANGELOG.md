@@ -6,6 +6,16 @@ This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-17
+
+### Changed
+
+- Rename the repository from `noir-palette` to `noir-ports` and update project links to the `noir-desktop` organization.
+- Generate terminal and editor ports from the `noir-ui` submodule tokens (`v0.8.1`).
+- Read website tokens directly from `noir-ui` and drop the standalone Firebase deploy configuration.
+
+---
+
 ## [0.4.0] - 2026-12-05
 
 ### Changed
